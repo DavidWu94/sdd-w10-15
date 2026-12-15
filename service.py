@@ -79,3 +79,11 @@ def handle_message(db_path, user_text, claimer, ask_fn):
     if parsed["action"] == "èªé ˜":
         return claim(db_path, parsed["item_id"], claimer)
     return _result(False, "çœ‹ä¸æ‡‚æ‚¨çš„éœ€æ±‚ï¼Œè«‹èªªæ˜æ˜¯è¦ç™»è¨˜ã€æŸ¥è©¢é‚„æ˜¯èªé ˜ã€‚")
+
+def count_waiting(db_path):
+    """W12 ·s¼W¡G¥Ø«e¦³´X¥óª««~µ¥«İ»{»â¡C"""
+    import sqlite3
+    conn = sqlite3.connect(db_path)
+    n = conn.execute("SELECT COUNT(*) FROM items WHERE status = '«İ»{»â'").fetchone()[0]
+    conn.close()
+    return n
