@@ -77,3 +77,13 @@ def test_keyword_ask_parse_message(user_text, action, category, location):
     assert result["action"] == action
     assert result["category"] == category
     assert result["location"] == location
+
+
+# ---------------- W12 第一輪 ----------------
+@pytest.mark.parametrize("text, expected", [
+    ("我要認領３號", "我要認領3號"),
+    ("認領１２號", "認領12號"),
+    ("沒有數字", "沒有數字"),
+])
+def test_w12_to_halfwidth_digits(text, expected):
+    assert ai_parser.to_halfwidth_digits(text) == expected
