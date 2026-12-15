@@ -1,0 +1,1 @@
+from pathlib import Path; [p.write_text(p.read_bytes().decode("cp950", errors="replace"), encoding="utf-8", newline="\n") or print("­×¦n:", p) for p in Path(".").rglob("*.py") if ".git" not in p.parts and not _ok(p)]
