@@ -93,14 +93,8 @@ def test_handle_message_location_only(sample_db, fake_ai):
     assert result["ok"] is True
     assert [it["id"] for it in result["data"]["items"]] == [2]
 
-<<<<<<< Updated upstream
-# ---------------- W12 ²Ä¤@½ü ----------------
-def test_w12_count_waiting(sample_db):
-    assert service.count_waiting(sample_db) == 3
-=======
 
 # ---------------- W12 ç¬¬ä¸€è¼ª ----------------
 def test_w12_count_waiting(sample_db):
     assert service.count_waiting(sample_db) == 3
 '@ | Set-Content -Path tests/test_service.py -Encoding utf8
->>>>>>> Stashed changes
