@@ -1,4 +1,4 @@
-"""商業規則層（Service）：系統「該怎麼做」都寫在這裡。
+﻿"""商業規則層（Service）：系統「該怎麼做」都寫在這裡。
 
 這一層的規矩：
 - 不寫 SQL（交給 repository）。
@@ -81,9 +81,5 @@ def handle_message(db_path, user_text, claimer, ask_fn):
     return _result(False, "看不懂您的需求，請說明是要登記、查詢還是認領。")
 
 def count_waiting(db_path):
-    """W12 �s�W�G�ثe���X�󪫫~���ݻ{��C"""
-    import sqlite3
-    conn = sqlite3.connect(db_path)
-    n = conn.execute("SELECT COUNT(*) FROM items WHERE status = '�ݻ{��'").fetchone()[0]
-    conn.close()
-    return n
+    """W12 新增：目前有幾件物品等待認領。"""
+    return len(repo.find_items(db_path))
