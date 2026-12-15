@@ -1,3 +1,4 @@
+@'
 """0B 負責：商業規則層（service.py）的測試。
 
 上面兩個是老師的範例；請在「第一輪」「第二輪」下面加上你的測試。
@@ -92,6 +93,14 @@ def test_handle_message_location_only(sample_db, fake_ai):
     assert result["ok"] is True
     assert [it["id"] for it in result["data"]["items"]] == [2]
 
+<<<<<<< Updated upstream
 # ---------------- W12 �Ĥ@�� ----------------
 def test_w12_count_waiting(sample_db):
     assert service.count_waiting(sample_db) == 3
+=======
+
+# ---------------- W12 第一輪 ----------------
+def test_w12_count_waiting(sample_db):
+    assert service.count_waiting(sample_db) == 3
+'@ | Set-Content -Path tests/test_service.py -Encoding utf8
+>>>>>>> Stashed changes
